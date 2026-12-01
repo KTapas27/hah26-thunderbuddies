@@ -111,19 +111,18 @@ This project is licensed under [GPL-3.0](LICENSE.txt), like Cboard.
 
 ## 5. Team
 
-| Name   | Role   |
-| ------ | ------ |
-| _TODO_ | _TODO_ |
-| _TODO_ | _TODO_ |
-| _TODO_ | _TODO_ |
-| _TODO_ | _TODO_ |
+**Thunder Buddies**
+
+- Tapas
+- Gagan
+- Aditya
 
 ## 6. Setup
 
 Needs Git, Node and Python 3.10 or newer. Run the frontend and the backend in two terminals. No API key is needed for the prediction strip.
 
 ```bash
-git clone https://github.com/KTapas27/cboard.git speakeasy-ai && cd speakeasy-ai
+git clone https://github.com/KTapas27/hah26-thunderbuddies.git speakeasy-ai && cd speakeasy-ai
 ```
 
 **Frontend** (Node version in `.nvmrc`), on http://localhost:3000:
