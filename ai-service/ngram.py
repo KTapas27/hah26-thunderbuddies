@@ -7,6 +7,10 @@ SEED_PATH = Path(__file__).parent / "data" / "seed_corpus.txt"
 BOS, EOS = "<s>", "</s>"
 BACKOFF = 0.4
 HISTORY_WEIGHT = 5.0
+# What follows a conjunction is usually a new clause, so it is predicted like one.
+CONJUNCTIONS = set(
+    "and or but because so if when while until before after although unless since".split()
+)
 _WORD = re.compile(r"[a-z0-9]+(?:'[a-z]+)?")
 
 
@@ -44,6 +48,9 @@ class NgramModel:
         words = [BOS, BOS, *tapped]
         sources = [(self, 1.0)] + ([(history, HISTORY_WEIGHT)] if history else [])
         out: dict[str, float] = {}
+        last = words[-1]
+        if last in CONJUNCTIONS and not any(m.counts.get((last,)) for m, _ in sources):
+            words = [BOS, BOS]
         for n, penalty in ((2, 1.0), (1, BACKOFF), (0, BACKOFF ** 2)):
             ctx = tuple(words[len(words) - n:]) if n else ()
             merged: Counter = Counter()
@@ -54,7 +61,6 @@ class NgramModel:
             for word, count in merged.items():
                 if word != EOS:
                     out.setdefault(word, penalty * count / total)
-        last = words[-1]
         out.pop(last, None)  # never suggest an immediate repeat
         for word in boost:
             if word in out:

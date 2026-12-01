@@ -22,7 +22,13 @@ const describeTime = () =>
     hour12: false
   });
 
-function PredictionStrip({ output, boardName, caregiverText, onTileClick }) {
+function PredictionStrip({
+  output,
+  boardName,
+  caregiverText,
+  onTileClick,
+  onVisibleChange
+}) {
   // status: loading | ready | hidden
   const [state, setState] = useState({ status: 'hidden', predictions: [] });
   const hasLoaded = useRef(false);
@@ -72,7 +78,12 @@ function PredictionStrip({ output, boardName, caregiverText, onTileClick }) {
     };
   }, [sentence, boardName, caregiverText]);
 
-  if (state.status === 'hidden') return null;
+  const visible = state.status !== 'hidden';
+  useEffect(() => {
+    if (onVisibleChange) onVisibleChange(visible);
+  }, [visible, onVisibleChange]);
+
+  if (!visible) return null;
 
   const handleClick = ({ label, image }) =>
     onTileClick({
@@ -127,7 +138,9 @@ PredictionStrip.propTypes = {
   boardName: PropTypes.string,
   caregiverText: PropTypes.string,
   /** Same handler the board tiles use. */
-  onTileClick: PropTypes.func.isRequired
+  onTileClick: PropTypes.func.isRequired,
+  /** Called with true while suggestions show and false when they hide. */
+  onVisibleChange: PropTypes.func
 };
 
 export default PredictionStrip;

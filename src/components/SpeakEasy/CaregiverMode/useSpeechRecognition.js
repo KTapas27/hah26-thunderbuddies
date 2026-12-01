@@ -12,7 +12,10 @@ export default function useSpeechRecognition(onTranscript, onError) {
   const handlers = useRef({});
   handlers.current = { onTranscript, onError };
 
+  const settled = useRef(true);
+
   const stop = useCallback(() => {
+    settled.current = true;
     if (recognition.current) recognition.current.abort();
   }, []);
 
@@ -26,18 +29,30 @@ export default function useSpeechRecognition(onTranscript, onError) {
     instance.interimResults = false;
     instance.onresult = (event) => {
       const text = event.results[0][0].transcript.trim();
-      if (text) handlers.current.onTranscript(text);
+      if (!text) return;
+      settled.current = true;
+      handlers.current.onTranscript(text);
     };
     instance.onerror = ({ error }) => {
-      if (error !== 'aborted') handlers.current.onError(error);
+      if (settled.current) return;
+      settled.current = true;
+      handlers.current.onError(error);
     };
-    instance.onend = () => setListening(false);
+    // Chrome can hear speech, give no result and report no error.
+    instance.onend = () => {
+      setListening(false);
+      if (settled.current) return;
+      settled.current = true;
+      handlers.current.onError('no-speech');
+    };
     recognition.current = instance;
+    settled.current = false;
     try {
       instance.start();
       setListening(true);
     } catch (err) {
       setListening(false);
+      settled.current = true;
       handlers.current.onError('start-failed');
     }
   }, []);

@@ -41,3 +41,14 @@ def test_seed_corpus_size_and_top15():
     m = NgramModel.from_seed()
     assert len(m.vocabulary) > 200
     assert len(m.predict(["i", "want"], 15)) == 15
+
+
+def test_unseen_conjunction_starts_a_new_clause():
+    m = NgramModel(["you need help", "you need rest", "want want want to to to"])
+    assert m.predict(["i", "rest", "because"], k=1) == ["you"]
+    assert m.predict(["i", "rest", "because", "you"], k=1) == ["need"]
+
+
+def test_learned_conjunction_keeps_what_followed_it():
+    m = NgramModel(["you need help", "you need rest"])
+    assert m.predict(["i", "rest", "because"], k=1, history_sentences=["because sore"]) == ["sore"]

@@ -82,3 +82,15 @@ it('never shows a stale answer for an older sentence', async () => {
   expect(wrapper.text()).toContain('new');
   expect(wrapper.text()).not.toContain('old');
 });
+
+it('reports when suggestions appear and when the service goes away', async () => {
+  const onVisibleChange = jest.fn();
+  predict.mockResolvedValueOnce(answer('water'));
+  const wrapper = setup({ onVisibleChange });
+  await settle(wrapper);
+  expect(onVisibleChange).toHaveBeenLastCalledWith(true);
+  predict.mockRejectedValueOnce(new Error('down'));
+  wrapper.setProps({ output: [{ label: 'I' }] });
+  await settle(wrapper);
+  expect(onVisibleChange).toHaveBeenLastCalledWith(false);
+});

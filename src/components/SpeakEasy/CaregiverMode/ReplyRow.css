@@ -21,6 +21,24 @@
   font-style: italic;
 }
 
+.TypeRow input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  margin-right: 8px;
+  padding: 0 12px;
+  border: 1px solid #4a4f6e;
+  border-radius: 8px;
+  background: #fff;
+  color: #1b1f3b;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.TypeRow button {
+  flex: none;
+}
+
 .is-dark .ReplyRow {
   background: #3f4f40;
   color: #fff;

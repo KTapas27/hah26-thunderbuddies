@@ -3,13 +3,16 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import IconButton from '@material-ui/core/IconButton';
 import Tooltip from '@material-ui/core/Tooltip';
+import KeyboardIcon from '@material-ui/icons/Keyboard';
 import MicIcon from '@material-ui/icons/Mic';
 import TimerIcon from '@material-ui/icons/Timer';
 
+import ConjunctionRow from './ConjunctionRow';
 import PredictionStrip from './PredictionStrip';
 import DemoCounter from './DemoMode';
 import {
   ReplyRow,
+  TypeRow,
   isSpeechSupported,
   useSpeechRecognition
 } from './CaregiverMode';
@@ -18,6 +21,16 @@ import { isConfigured, suggestReplies } from './speakeasy.api';
 import './SpeakEasyBar.css';
 
 const DEMO_KEY = 'speakeasy.demoMode';
+
+const MIC_BLOCKED =
+  'The microphone is blocked. Allow it in the browser, or type instead';
+const MIC_ERRORS = {
+  'no-speech': 'Nothing heard, please try again or type instead',
+  'not-allowed': MIC_BLOCKED,
+  'service-not-allowed': MIC_BLOCKED,
+  network: 'Speech needs Google Chrome and internet. Please type instead',
+  'audio-capture': 'No microphone was found. Please type instead'
+};
 
 const readDemoMode = () => {
   try {
@@ -38,10 +51,13 @@ export function SpeakEasyBar({
   const [demoMode, setDemoMode] = useState(readDemoMode);
   const [caregiverText, setCaregiverText] = useState('');
   const [replies, setReplies] = useState([]);
+  const [typing, setTyping] = useState(false);
+  const [hasSuggestions, setHasSuggestions] = useState(false);
   const latestText = useRef('');
 
   const handleTranscript = async (text) => {
     latestText.current = text;
+    setTyping(false);
     setCaregiverText(text);
     setReplies([]);
     try {
@@ -54,12 +70,13 @@ export function SpeakEasyBar({
 
   const { listening, start, stop } = useSpeechRecognition(
     handleTranscript,
-    (error) =>
+    (error) => {
+      setTyping(true);
       showNotification(
-        error === 'no-speech'
-          ? 'Nothing heard, please try again'
-          : 'The microphone is not available'
-      )
+        MIC_ERRORS[error] ||
+          'The microphone is not available. Please type instead'
+      );
+    }
   );
 
   const forgetCaregiver = () => {
@@ -95,9 +112,10 @@ export function SpeakEasyBar({
           boardName={boardName}
           caregiverText={caregiverText}
           onTileClick={onTileClick}
+          onVisibleChange={setHasSuggestions}
         />
         <div className="SpeakEasyBar__controls">
-          {isSpeechSupported() && (
+          {isSpeechSupported() ? (
             <Tooltip title="Caregiver: tap and speak">
               <IconButton
                 aria-label="Caregiver: tap and speak"
@@ -106,6 +124,16 @@ export function SpeakEasyBar({
                 color={listening ? 'secondary' : 'default'}
               >
                 <MicIcon />
+              </IconButton>
+            </Tooltip>
+          ) : (
+            <Tooltip title="Caregiver: type">
+              <IconButton
+                aria-label="Caregiver: type"
+                aria-pressed={typing}
+                onClick={() => setTyping(!typing)}
+              >
+                <KeyboardIcon />
               </IconButton>
             </Tooltip>
           )}
@@ -121,6 +149,10 @@ export function SpeakEasyBar({
           </Tooltip>
         </div>
       </div>
+      {hasSuggestions && <ConjunctionRow onTileClick={onTileClick} />}
+      {typing && (
+        <TypeRow onSubmit={handleTranscript} onClose={() => setTyping(false)} />
+      )}
       {caregiverText && (
         <ReplyRow
           transcript={caregiverText}

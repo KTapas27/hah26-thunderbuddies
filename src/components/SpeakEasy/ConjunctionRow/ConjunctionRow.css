@@ -1,0 +1,42 @@
+.ConjunctionRow {
+  display: flex;
+  flex: none;
+  gap: 6px;
+  padding: 2px 10px 6px;
+  overflow-x: auto;
+  background: #f1f1f8;
+}
+
+.ConjunctionRow__word {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 56px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid #b9bacb;
+  border-radius: 10px;
+  background: #fff;
+  color: #1b1f3b;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ConjunctionRow__word:focus-visible {
+  outline: 3px solid #3f51b5;
+  outline-offset: -1px;
+}
+
+.ConjunctionRow__word img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.is-dark .ConjunctionRow {
+  background: #555;
+}
