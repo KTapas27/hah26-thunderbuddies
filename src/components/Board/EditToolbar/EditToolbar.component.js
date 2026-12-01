@@ -23,6 +23,7 @@ import messages from './EditToolbar.messages';
 import './EditToolbar.css';
 import { FormControlLabel } from '@material-ui/core';
 import PremiumFeature from '../../PremiumFeature';
+import PhotoBoardButton from '../../SpeakEasy/PhotoBoard';
 import { resolveBoardName } from '../../../helpers';
 
 EditToolbar.propTypes = {
@@ -241,6 +242,7 @@ function EditToolbar({
             </IconButton>
           </Fragment>
         )}
+        {!isSelecting && <PhotoBoardButton disabled={isSaving} />}
         {!isSelecting && (
           <div className={'add__board__tile'}>
             <IconButton

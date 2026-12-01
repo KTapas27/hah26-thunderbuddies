@@ -6,10 +6,12 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-from fastapi import FastAPI  # noqa: E402
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile  # noqa: E402
 from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 from pydantic import BaseModel, Field  # noqa: E402
 
+import photo  # noqa: E402
+import replies  # noqa: E402
 from llm import LLMClient  # noqa: E402
 from matcher import SymbolMatcher  # noqa: E402
 from ngram import NgramModel  # noqa: E402
@@ -63,3 +65,23 @@ def health():
 @app.post("/predict")
 async def predict(req: PredictRequest):
     return await predictor.predict(req.tapped, req.context.model_dump(), req.user_history, req.mode)
+
+
+@app.post("/photo2board")
+async def photo2board(image: UploadFile = File(...), title: str = Form("")):
+    data = await image.read(photo.MAX_BYTES + 1)
+    if len(data) > photo.MAX_BYTES:
+        raise HTTPException(413, "Image is larger than 10MB")
+    try:
+        return await photo.photo_to_board(data, title, llm, matcher)
+    except photo.BadImage:
+        raise HTTPException(415, "Not a readable image") from None
+
+
+class ReplyRequest(BaseModel):
+    caregiver_text: str = Field("", max_length=500)
+
+
+@app.post("/reply_suggestions")
+async def reply_suggestions(req: ReplyRequest):
+    return await replies.suggest(req.caregiver_text, llm, matcher)

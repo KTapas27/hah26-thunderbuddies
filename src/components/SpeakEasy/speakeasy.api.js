@@ -35,3 +35,10 @@ async function post(path, body, timeout, outerSignal) {
 
 export const predict = (body, signal) =>
   post('/predict', body, PREDICT_TIMEOUT, signal);
+
+export function photoToBoard(file, title) {
+  const form = new FormData();
+  form.append('image', file);
+  if (title) form.append('title', title);
+  return post('/photo2board', form, 30000);
+}

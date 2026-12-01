@@ -169,6 +169,20 @@ class SymbolMatcher:
         return {"word": text, "symbol_id": s["symbol_id"], "image": s["image"],
                 "label": label, "method": method}
 
+    def match_phrase(self, text: str) -> dict:
+        """Like match(), but a phrase may borrow the picture of its last content word."""
+        result = self.match(text)
+        words = normalize(text).split()
+        if result["image"] or len(words) < 2:
+            return result
+        if "not" in words:  # the picture of the opposite would be worse than none
+            return result
+        for word in reversed(words):
+            part = self.match(word)
+            if part["image"] and word not in FUNCTION_WORDS:
+                return {**part, "word": text, "label": text}
+        return result
+
     def _lexical(self, key):
         alias = normalize(ALIASES.get(key, ""))
         for candidate, method in ((alias, "alias"), (key, "exact")):
