@@ -16,8 +16,10 @@ Cboard has no next-word prediction. Its one AI feature, "Improve phrase", rewrit
 
 - **Prediction strip:** four next-word tiles under the output bar, updated after every tap.
 - **Photo to board:** photograph a menu or a room and get a ready board.
-- **Caregiver voice:** the caregiver speaks, the user gets four quick replies.
+- **Caregiver voice:** the caregiver speaks, the user gets four quick replies. Speech needs Google Chrome; elsewhere the caregiver can type.
+- **Conjunctions:** and, or, but, because and six more, always one tap away under the suggestions.
 - **Demo mode:** a live count of taps used against taps without AI.
+- **Language picker:** choose the app language on the login page. The prediction strip is English only.
 
 ```
  Cboard PWA (React 17, Redux)
@@ -49,7 +51,7 @@ git log --oneline 1dbf60be..HEAD
 ```
 
 - New: `ai-service/`, `eval/`, `src/components/SpeakEasy/`, `pitch/`, `NOTICE` and sections 1 to 6 of this README.
-- Changed in Cboard's own source: 21 added lines in four files under `src/components/Board/`.
+- Changed in Cboard's own source: 23 added lines in five files under `src/components/Board/` and `src/components/WelcomeScreen/`.
 
 ## 3. AI component
 
