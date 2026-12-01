@@ -42,13 +42,7 @@
 }
 
 .WelcomeScreen__logo {
-  flex-grow: 1;
-  min-height: 0;
-  padding-left: 15%;
-
-  @media (max-height: 630px) {
-    padding-left: 5%;
-  }
+  flex: 1 0 auto;
 }
 
 .WelcomeScreen__footer {

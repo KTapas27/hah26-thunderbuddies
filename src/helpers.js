@@ -1,3 +1,4 @@
+import { brandBoardName } from './components/SpeakEasy/brand';
 import boards from './api/boards.json';
 import picSeePal from './api/corePicSeePal.json';
 
@@ -49,7 +50,7 @@ export const convertMediaUrlToCDN = (imageUrl) => {
 };
 
 export const resolveBoardName = ({ name, nameKey }, intl) => {
-  if (name) return name;
+  if (name) return brandBoardName(name);
   if (nameKey && intl?.messages?.[nameKey]) {
     return intl.formatMessage({ id: nameKey });
   }

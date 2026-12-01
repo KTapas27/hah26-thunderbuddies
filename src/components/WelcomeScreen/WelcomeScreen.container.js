@@ -18,8 +18,8 @@ import { finishFirstVisit } from '../App/App.actions';
 import Login from '../Account/Login';
 import SignUp from '../Account/SignUp';
 import ResetPassword from '../Account/ResetPassword';
-import CboardLogo from './CboardLogo/CboardLogo.component';
 import LanguagePicker from '../SpeakEasy/LanguagePicker';
+import SpeakEasyLogo from '../SpeakEasy/SpeakEasyLogo';
 import './WelcomeScreen.css';
 import { API_URL, GOOGLE_FIREBASE_WEB_CLIENT_ID } from '../../constants';
 import {
@@ -225,7 +225,7 @@ export class WelcomeScreen extends Component {
             </IconButton>
           )}
           <div className="WelcomeScreen__logo">
-            <CboardLogo />
+            <SpeakEasyLogo />
           </div>
           <footer className="WelcomeScreen__footer">
             <Button

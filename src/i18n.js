@@ -3,6 +3,7 @@ import { alpha3TToAlpha2 } from '@cospired/i18n-iso-languages';
 import { alpha3ToAlpha2 } from 'i18n-iso-countries';
 
 import { APP_LANGS, DEFAULT_LANG } from './components/App/App.constants';
+import { brandMessages } from './components/SpeakEasy/brand';
 import { EMPTY_VOICES } from './providers/SpeechProvider/SpeechProvider.constants';
 
 const splitLangRgx = /[_-]+/;
@@ -22,7 +23,7 @@ APP_LANGS.forEach((lang) => {
 });
 
 export async function importTranslation(lang) {
-  return await import(`./translations/${lang}.json`);
+  return brandMessages(await import(`./translations/${lang}.json`));
 }
 
 export function stripRegionCode(lang) {

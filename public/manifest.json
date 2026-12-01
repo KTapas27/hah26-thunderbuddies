@@ -1,7 +1,7 @@
 {
-  "short_name": "Cboard",
-  "name": "Cboard - AAC Communication Board",
-  "description": "Cboard is an augmentative and alternative communication (AAC) application, allowing users with speech and language impairments (Autism, Cerebral Palsy) to communicate with symbols and text-to-speech.",
+  "short_name": "SpeakEasy",
+  "name": "SpeakEasy AI - AAC Communication Board",
+  "description": "SpeakEasy AI is an augmentative and alternative communication (AAC) application, allowing users with speech and language impairments (Autism, Cerebral Palsy) to communicate with symbols and text-to-speech.",
   "icons": [
     {
       "src": "https://app.cboard.io/images/pwa/windows10/Square71x71Logo.scale-400.png",

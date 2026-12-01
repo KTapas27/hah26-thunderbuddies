@@ -1,0 +1,48 @@
+.SpeakEasyLogo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 100%;
+  padding-top: 56px;
+  color: #fff;
+}
+
+.SpeakEasyLogo img {
+  width: clamp(64px, 14vh, 120px);
+}
+
+.SpeakEasyLogo h1 {
+  margin: 12px 0 0;
+  font-size: clamp(2.2rem, 8vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+
+.SpeakEasyLogo p {
+  margin: 4px 0 10px;
+  font-size: 1.15rem;
+}
+
+.SpeakEasyLogo a {
+  color: inherit;
+  font-size: 0.85rem;
+}
+
+@media (max-height: 700px) {
+  .SpeakEasyLogo img {
+    width: 48px;
+  }
+
+  .SpeakEasyLogo h1 {
+    margin-top: 6px;
+    font-size: 2rem;
+  }
+
+  .SpeakEasyLogo p {
+    margin-bottom: 4px;
+    font-size: 1rem;
+  }
+}
