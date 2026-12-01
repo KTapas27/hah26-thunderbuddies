@@ -3,7 +3,6 @@ import hashlib
 import json
 import logging
 import re
-import threading
 from functools import lru_cache
 from pathlib import Path
 
@@ -123,7 +122,10 @@ class SymbolMatcher:
         try:
             if self.encoder is None:
                 from sentence_transformers import SentenceTransformer
-                self.encoder = SentenceTransformer(MODEL_NAME)
+                try:  # no network round trips when the model is already downloaded
+                    self.encoder = SentenceTransformer(MODEL_NAME, local_files_only=True)
+                except Exception:
+                    self.encoder = SentenceTransformer(MODEL_NAME)
             labels = [normalize(s["label"]) for s in self.symbols]
             digest = hashlib.sha256("\n".join([MODEL_NAME, *labels]).encode()).hexdigest()
             meta = cache.with_suffix(".meta.json")
@@ -139,8 +141,10 @@ class SymbolMatcher:
         except Exception as exc:  # offline, missing package, unwritable disk...
             log.warning("embeddings unavailable, lexical matching only: %s", exc)
 
-    def load_embeddings_in_background(self):
-        threading.Thread(target=self.load_embeddings, daemon=True).start()
+    def warm(self, words):
+        """Match known words up front so /predict never waits for the encoder."""
+        for word in words:
+            self.match(word)
 
     def _encode(self, texts):
         return np.asarray(

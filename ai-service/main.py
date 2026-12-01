@@ -22,7 +22,9 @@ predictor = Predictor(NgramModel.from_seed(), matcher, llm)
 
 @asynccontextmanager
 async def lifespan(_app):
-    matcher.load_embeddings_in_background()  # /predict works lexically meanwhile
+    # Loaded before serving: importing torch in a thread would starve /predict.
+    matcher.load_embeddings()
+    matcher.warm(predictor.ngram.vocabulary)
     yield
 
 
