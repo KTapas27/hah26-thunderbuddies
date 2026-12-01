@@ -19,6 +19,7 @@ import Login from '../Account/Login';
 import SignUp from '../Account/SignUp';
 import ResetPassword from '../Account/ResetPassword';
 import CboardLogo from './CboardLogo/CboardLogo.component';
+import LanguagePicker from '../SpeakEasy/LanguagePicker';
 import './WelcomeScreen.css';
 import { API_URL, GOOGLE_FIREBASE_WEB_CLIENT_ID } from '../../constants';
 import {
@@ -216,6 +217,7 @@ export class WelcomeScreen extends Component {
 
     return (
       <div className={classes.WelcomeScreen}>
+        <LanguagePicker />
         <div className="WelcomeScreen__container">
           {onClose && (
             <IconButton label="close" onClick={onClose}>

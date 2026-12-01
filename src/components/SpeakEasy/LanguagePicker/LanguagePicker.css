@@ -1,0 +1,36 @@
+.LanguagePicker {
+  position: absolute;
+  top: 1.5rem;
+  inset-inline-end: 1.5rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 15px;
+  background: rgba(20, 10, 90, 0.6);
+  color: #fff;
+}
+
+.LanguagePicker:focus-within {
+  outline: 3px solid #fff176;
+}
+
+.LanguagePicker select {
+  max-width: 11rem;
+  min-height: 42px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.LanguagePicker option {
+  background: #fff;
+  color: #1b1f3b;
+}
