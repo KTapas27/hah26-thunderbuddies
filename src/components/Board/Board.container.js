@@ -77,6 +77,7 @@ import {
 import LoadingIcon from '../UI/LoadingIcon';
 import PinDialog from '../UI/PinDialog';
 import { resolveTileLabel } from '../../helpers';
+import { recordTap } from '../SpeakEasy/tapTracker';
 //import { isAndroid } from '../../cordova-util';
 
 const Transition = React.forwardRef(function Transition(props, ref) {
@@ -857,6 +858,7 @@ export class BoardContainer extends Component {
       this.toggleTileSelect(tile.id);
       return;
     }
+    recordTap(this.props.board.id);
 
     const {
       changeBoard,
@@ -1209,11 +1211,13 @@ export class BoardContainer extends Component {
   }
 
   onRequestPreviousBoard = () => {
+    recordTap(this.props.board.id);
     this.props.previousBoard();
     this.scrollToTop();
   };
 
   onRequestToRootBoard = () => {
+    recordTap(this.props.board.id);
     this.props.toRootBoard();
     this.scrollToTop();
   };

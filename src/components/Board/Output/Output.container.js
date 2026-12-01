@@ -16,6 +16,7 @@ import {
 import { changeOutput, clickOutput, changeLiveMode } from '../Board.actions';
 import SymbolOutput from './SymbolOutput';
 import { recordSentence } from '../../SpeakEasy/sentenceHistory';
+import { recordTap, resetTaps } from '../../SpeakEasy/tapTracker';
 
 function translateOutput(output, intl) {
   const translatedOutput = output.map((value) => {
@@ -191,6 +192,7 @@ export class OutputContainer extends Component {
 
   handleBackspaceClick = () => {
     const { cancelSpeech } = this.props;
+    recordTap();
     cancelSpeech();
     this.popOutput();
   };
@@ -198,6 +200,7 @@ export class OutputContainer extends Component {
   handleClearClick = () => {
     const { cancelSpeech } = this.props;
     recordSentence(this.state.translatedOutput);
+    resetTaps();
     cancelSpeech();
     this.clearOutput();
   };
@@ -228,6 +231,7 @@ export class OutputContainer extends Component {
 
   handleRemoveClick = (index) => (event) => {
     const { cancelSpeech } = this.props;
+    recordTap();
     cancelSpeech();
     this.spliceOutput(index);
   };
