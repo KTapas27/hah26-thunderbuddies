@@ -51,7 +51,7 @@ git log --oneline 1dbf60be..HEAD
 ```
 
 - New: `ai-service/`, `eval/`, `src/components/SpeakEasy/`, `pitch/`, `NOTICE` and sections 1 to 6 of this README.
-- Changed in Cboard's own source: 23 added lines in five files under `src/components/Board/` and `src/components/WelcomeScreen/`.
+- Changed in Cboard's own files: 42 added lines in 11 files, for the hooks into the board and for our app name and logo. Cboard's About page, licences and credits are unchanged.
 
 ## 3. AI component
 
