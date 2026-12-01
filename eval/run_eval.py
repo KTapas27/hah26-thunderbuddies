@@ -123,6 +123,13 @@ def report(results, sentences, graph, model):
         "",
     ]
     (HERE / "results.md").write_text("\n".join(lines), encoding="utf-8")
+    table = "\n".join(lines[2:lines.index("Savings by assumed cost of a word that is on no board:")]).strip()
+    readme = HERE.parent / "README.md"
+    start, end = "<!-- results:start -->", "<!-- results:end -->"
+    text = readme.read_text(encoding="utf-8")
+    if start in text and end in text:
+        head, tail = text.split(start)[0], text.split(end)[1]
+        readme.write_text(f"{head}{start}\n\n{table}\n\n{end}{tail}", encoding="utf-8")
 
 
 def chart(results):

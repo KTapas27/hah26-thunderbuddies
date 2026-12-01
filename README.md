@@ -1,3 +1,158 @@
+# SpeakEasy AI
+
+**Say more with fewer taps.** An AI prediction layer for [Cboard](https://github.com/cboard-org/cboard), the open-source symbol board for people who cannot rely on speech.
+
+## 1. Problem and track
+
+**Track: Accessibility & Inclusive Tech**
+
+People with autism, cerebral palsy or ALS often speak through a symbol board (AAC). Each word can mean opening a folder, finding a picture and going back. "I want to go home" takes about 11 taps on Cboard's default boards. Slow conversation means missed conversation.
+
+Cboard has no next-word prediction. Its one AI feature, "Improve phrase", rewrites a finished phrase for signed-in users. It does not reduce taps.
+
+## 2. Solution and architecture
+
+- **Prediction strip:** four next-word tiles under the output bar, updated after every tap.
+- **Photo to board:** photograph a menu or a room and get a ready board.
+- **Caregiver voice:** the caregiver speaks, the user gets four quick replies.
+- **Demo mode:** a live count of taps used against taps without AI.
+
+```
+ Cboard PWA (React 17, Redux)
+ +----------------------------------------------------------+
+ | Output bar                                               |
+ | PredictionStrip | Mic | Demo counter       Camera button |
+ | Board tiles                                              |
+ +------+---------------------+--------------------+--------+
+        | POST /predict       | /reply_suggestions | /photo2board
+        v                     v                    v
+ FastAPI ai-service
+ +----------------------------------------------------------+
+ | n-gram model   -- top 15 -->  LLM reranker  -- top 4 --+ |
+ | (seed corpus +                (any OpenAI-compatible   | |
+ |  own history)                  API, 1.1 s limit)       | |
+ |      |                                                 v |
+ |      +------ top 4 if the LLM is slow or down --> MiniLM |
+ |                                                   symbol |
+ |                                                   matcher|
+ +----------------------------------------------------------+
+```
+
+A suggestion goes through the same handler as a normal tile. If the service is down, the strip disappears and Cboard works as before.
+
+## 3. AI component
+
+**What it does.** An n-gram model (bigram and trigram with backoff) proposes 15 words, weighting the user's own sentences five times higher. An LLM picks the best four using the time, the board and what the caregiver said. A matcher then finds a picture for each word: exact, then lemma, then MiniLM similarity.
+
+**Why combine them.** This is the design reasoning. The LLM half is not measured yet (see below).
+
+| Part     | Strength                                                      | Weakness the other part covers                    |
+| -------- | ------------------------------------------------------------- | ------------------------------------------------- |
+| N-gram   | Under 1 ms, personal, needs no internet                       | Cannot use context such as a caregiver's question |
+| LLM      | Understands context                                           | Network delay, outages, not personal              |
+| Combined | Context when the LLM answers in time, n-gram when it does not |                                                   |
+
+**Safe pictures.** Sentence embeddings place opposites close together: "small" matched _large_ and "tired" matched _awake_. A wrong picture is worse than none here, so antonyms are blocked, ambiguous words are hand-checked, and weak matches show text only.
+
+**How we tested it.** `eval/` simulates a user building 30 sentences that are not in the seed corpus. The comparison is the shortest possible path over Cboard's 44 default boards.
+
+<!-- results:start -->
+
+30 held-out sentences, 175 words, no personal history (cold start). LLM: none configured.
+
+| Mode   | Keystroke savings (95% CI) | Top-4 accuracy | Taps with / without AI | Latency p50 / p95 | LLM fallback rate |
+| ------ | -------------------------- | -------------- | ---------------------- | ----------------- | ----------------- |
+| ngram  | **25.1%** (16.9 to 32.4)   | 57.1%          | 301 / 402              | 0.2 / 9.0 ms      | n/a               |
+| llm    | not run (no LLM key)       | –              | –                      | –                 | –                 |
+| hybrid | not run (no LLM key)       | –              | –                      | –                 | –                 |
+
+<!-- results:end -->
+
+![Keystroke savings by mode](eval/ablation.png)
+
+Full method, sensitivity table and limits: [eval/results.md](eval/results.md). Run it again with:
+
+```bash
+ai-service/.venv/bin/python eval/run_eval.py
+```
+
+**Limits.** English only. This is a simulation with no AAC users, and the corpus and test sentences share an author. The savings depend on what a word missing from the boards is assumed to cost.
+
+**Privacy.** Sentence history stays in the browser's local storage, one list per device. The last 50 sentences go to the ai-service with each request and are not stored there. With an LLM configured, candidate words that can come from that history, the current sentence and the caregiver's words go to the LLM provider. Photos are processed in memory, stripped of EXIF data and sent to the vision model. The mic uses the browser's speech service, which in Chrome sends audio to Google.
+
+## 4. Datasets, models, libraries and APIs
+
+| Item                                                                                       | Use                     | Licence                                             |
+| ------------------------------------------------------------------------------------------ | ----------------------- | --------------------------------------------------- |
+| [Cboard](https://github.com/cboard-org/cboard)                                             | Base app                | GPL-3.0                                             |
+| Mulberry symbols                                                                           | Pictures                | CC BY-SA 4.0                                        |
+| ARASAAC symbols                                                                            | Pictures                | CC BY-NC-SA 4.0 (non-commercial)                    |
+| [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)          | Word to symbol matching | Apache-2.0                                          |
+| LLM and vision model                                                                       | Rerank, replies, photos | Provider's terms (configurable, for example Gemini) |
+| `seed_corpus.txt` (419 sentences)                                                          | N-gram seed             | Ours, GPL-3.0                                       |
+| `test_sentences.json` (30 sentences)                                                       | Evaluation              | Ours, GPL-3.0                                       |
+| FastAPI, Uvicorn, HTTPX, NumPy, Pillow, PyTorch, sentence-transformers, Matplotlib, pytest | Backend and evaluation  | See [NOTICE](NOTICE)                                |
+| React, Material UI v4, Redux                                                               | Frontend (from Cboard)  | MIT                                                 |
+| Web Speech API                                                                             | Caregiver voice         | Browser built-in                                    |
+
+This project is licensed under [GPL-3.0](LICENSE.txt), like Cboard.
+
+## 5. Team
+
+| Name   | Role   |
+| ------ | ------ |
+| _TODO_ | _TODO_ |
+| _TODO_ | _TODO_ |
+| _TODO_ | _TODO_ |
+| _TODO_ | _TODO_ |
+
+## 6. Setup
+
+**Frontend** (Node version in `.nvmrc`), on http://localhost:3000:
+
+```bash
+npm install && npm start
+```
+
+**Backend** (Python 3.10 or newer), on http://localhost:8000:
+
+```bash
+cd ai-service && python3.11 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/uvicorn main:app --port 8000
+```
+
+The first start downloads MiniLM (about 90 MB) and later starts take up to 30 seconds. Check http://localhost:8000/health before a demo.
+
+**Environment variables.** Copy `.env.example` to `.env` in the root and in `ai-service/`. Never commit `.env`.
+
+| Variable                                         | Where      | Meaning                                                      |
+| ------------------------------------------------ | ---------- | ------------------------------------------------------------ |
+| `REACT_APP_AI_URL`                               | root       | ai-service URL. Development default: `http://localhost:8000` |
+| `LLM_BASE_URL`                                   | ai-service | OpenAI-compatible endpoint                                   |
+| `LLM_API_KEY`                                    | ai-service | Leave empty for n-gram only                                  |
+| `LLM_MODEL`, `VISION_MODEL`                      | ai-service | Model names                                                  |
+| `LLM_REASONING_EFFORT`                           | ai-service | Optional. `none` turns off slow thinking on some models      |
+| `LLM_TIMEOUT`, `REPLY_TIMEOUT`, `VISION_TIMEOUT` | ai-service | Optional, seconds. Defaults 1.1, 3, 20                       |
+
+If `npm run build` runs out of memory, prefix it with `NODE_OPTIONS=--max-old-space-size=8192`.
+
+**Tests**
+
+```bash
+CI=true npm test
+```
+
+```bash
+ai-service/.venv/bin/python -m pytest ai-service eval
+```
+
+**Try it:** skip login, tap the stopwatch for Demo mode, then build a sentence from the strip. The camera is in the edit toolbar: tap the lock four times first.
+
+---
+
+# Based on Cboard
+
+_The original Cboard README follows._
+
 [![DPG Badge](https://img.shields.io/badge/Verified-DPG-3333AB?logo=data:image/svg%2bxml;base64,PHN2ZyB3aWR0aD0iMzEiIGhlaWdodD0iMzMiIHZpZXdCb3g9IjAgMCAzMSAzMyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTE0LjIwMDggMjEuMzY3OEwxMC4xNzM2IDE4LjAxMjRMMTEuNTIxOSAxNi40MDAzTDEzLjk5MjggMTguNDU5TDE5LjYyNjkgMTIuMjExMUwyMS4xOTA5IDEzLjYxNkwxNC4yMDA4IDIxLjM2NzhaTTI0LjYyNDEgOS4zNTEyN0wyNC44MDcxIDMuMDcyOTdMMTguODgxIDUuMTg2NjJMMTUuMzMxNCAtMi4zMzA4MmUtMDVMMTEuNzgyMSA1LjE4NjYyTDUuODU2MDEgMy4wNzI5N0w2LjAzOTA2IDkuMzUxMjdMMCAxMS4xMTc3TDMuODQ1MjEgMTYuMDg5NUwwIDIxLjA2MTJMNi4wMzkwNiAyMi44Mjc3TDUuODU2MDEgMjkuMTA2TDExLjc4MjEgMjYuOTkyM0wxNS4zMzE0IDMyLjE3OUwxOC44ODEgMjYuOTkyM0wyNC44MDcxIDI5LjEwNkwyNC42MjQxIDIyLjgyNzdMMzAuNjYzMSAyMS4wNjEyTDI2LjgxNzYgMTYuMDg5NUwzMC42NjMxIDExLjExNzdMMjQuNjI0MSA5LjM1MTI3WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+Cg==)](https://digitalpublicgoods.net/r/cboard)
 [![Crowdin](https://d322cqt584bo4o.cloudfront.net/cboard/localized.svg)](https://crowdin.com/project/cboard)
 [![Backers on Open Collective](https://opencollective.com/cboard/backers/badge.svg)](#backers)

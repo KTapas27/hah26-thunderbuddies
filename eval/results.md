@@ -4,7 +4,7 @@
 
 | Mode   | Keystroke savings (95% CI) | Top-4 accuracy | Taps with / without AI | Latency p50 / p95 | LLM fallback rate |
 | ------ | -------------------------- | -------------- | ---------------------- | ----------------- | ----------------- |
-| ngram  | **25.1%** (16.9 to 32.4)   | 57.1%          | 301 / 402              | 0.2 / 8.9 ms      | n/a               |
+| ngram  | **25.1%** (16.9 to 32.4)   | 57.1%          | 301 / 402              | 0.2 / 9.0 ms      | n/a               |
 | llm    | not run (no LLM key)       | –              | –                      | –                 | –                 |
 | hybrid | not run (no LLM key)       | –              | –                      | –                 | –                 |
 

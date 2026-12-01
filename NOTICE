@@ -1,0 +1,35 @@
+SpeakEasy AI
+============
+
+SpeakEasy AI is a modified version of Cboard, changed in 2026 to add AI word
+prediction, photo boards, caregiver voice replies and an evaluation suite.
+The whole repository, including ai-service/ and eval/, is licensed under the
+GNU General Public License version 3 only (see LICENSE.txt).
+
+Based on
+  Cboard                     GPL-3.0        https://github.com/cboard-org/cboard
+
+Symbols (shipped with Cboard, unchanged)
+  Mulberry Symbols           CC BY-SA 4.0     https://mulberrysymbols.org
+  ARASAAC pictograms         CC BY-NC-SA 4.0  https://arasaac.org
+    Pictograms author: Sergio Palao. Origin: ARASAAC. Owner: Government of
+    Aragon (Spain). Non-commercial use only.
+
+Models and services
+  all-MiniLM-L6-v2           Apache-2.0     sentence-transformers, downloaded at first start
+  LLM provider               Chosen at run time through LLM_BASE_URL (for example Google
+                             Gemini). Governed by that provider's terms. Not distributed here.
+
+Python libraries (installed, not distributed here)
+  FastAPI, Pydantic, pytest            MIT
+  Uvicorn, Starlette, HTTPX,
+  python-dotenv                        BSD-3-Clause
+  python-multipart, sentence-transformers, transformers   Apache-2.0
+  NumPy                                BSD-3-Clause and others
+  PyTorch                              BSD-3-Clause and others
+  Pillow                               MIT-CMU
+  Matplotlib                           Matplotlib licence (PSF-style)
+
+Data
+  ai-service/data/seed_corpus.txt and eval/test_sentences.json were written for
+  this project. They contain no real user data.
