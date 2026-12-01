@@ -1,0 +1,11 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+httpx>=0.27
+python-dotenv>=1.0
+python-multipart>=0.0.9
+numpy>=1.26
+pillow>=10.0
+sentence-transformers>=3.0
+# tests and eval
+pytest>=8.0
+matplotlib>=3.8

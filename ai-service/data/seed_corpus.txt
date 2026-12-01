@@ -1,0 +1,431 @@
+# Seed corpus for the SpeakEasy n-gram model. One sentence per line.
+# Written by hand for this project. No real user data.
+# needs
+i want water
+i want some water please
+i want to drink water
+i am thirsty
+i am hungry
+i want food
+i want to eat
+i want more
+i want more food
+i want more juice please
+i want juice
+i want apple juice
+i want milk
+i want a drink
+i want something to eat
+i need help
+i need help please
+please help me
+can you help me
+help me please
+i need the bathroom
+i need to go to the bathroom
+i want to go to the bathroom
+i need to use the toilet
+i need a break
+i need to rest
+i want to sleep
+i am tired
+i want to go to bed
+i need my medicine
+i need a doctor
+i need my glasses
+i need my wheelchair
+i need a blanket
+i need a tissue
+i need to wash my hands
+i want to wash my hands
+i want a bath
+i want to brush my teeth
+i need a towel
+i need a nurse
+i need more time
+i need quiet
+it is too loud
+it is too hot
+it is too cold
+i am hot
+i am cold
+turn on the light
+turn off the light
+open the door please
+close the door please
+open the window
+close the window please
+# food and drink
+i like pizza
+i like chocolate
+i like ice cream
+i like apples
+i want pizza
+i want a sandwich
+i want toast
+i want cereal
+i want an apple
+i want a banana
+i want ice cream please
+i want chocolate
+i want a biscuit
+i want chicken and rice
+i want soup
+i want fish and chips
+i want bread and cheese
+i want eggs
+i want pasta
+i want yogurt
+i want hot chocolate
+i want tea please
+i want coffee
+i do not like it
+i do not like vegetables
+i do not like milk
+i do not want it
+i do not want more
+i do not want to eat
+no more food
+more water please
+more milk please
+more bread please
+no thank you
+yes please
+i am full
+i am not hungry
+it is good
+it is bad
+it tastes good
+it tastes bad
+what is for lunch
+what is for dinner
+what is for breakfast
+can i have a snack
+can i have water
+can i have more
+can i have more please
+can i have juice please
+can i have ice cream
+it is time to eat
+it is time for lunch
+# feelings and body
+i am happy
+i am sad
+i am angry
+i am scared
+i am afraid
+i am excited
+i am bored
+i am confused
+i am sick
+i am sorry
+i am fine
+i am ok
+i am not ok
+i am not happy
+i am very happy
+i am very tired
+i feel sick
+i feel happy
+i feel sad
+i feel bad
+i feel good
+i feel better
+i feel tired
+i do not feel good
+i do not feel well
+i love you
+i love my family
+i love my dog
+i miss you
+i miss mum
+i have a headache
+i have pain in my head
+i have pain in my leg
+i have pain in my stomach
+my head hurts
+my stomach hurts
+my leg hurts
+my back hurts
+my throat hurts
+my tooth hurts
+my arm hurts
+my ear hurts
+it hurts here
+it hurts a lot
+i need a hug
+do not touch me
+leave me alone please
+stop it
+stop please
+stop that hurts
+please stop
+i want to stop
+i am worried
+i am proud
+you make me happy
+are you happy
+are you sad
+are you ok
+how are you feeling
+# social
+hello
+hello how are you
+hi my name is
+good morning
+good night
+good afternoon
+how are you
+how are you today
+i am good thank you
+i am fine thank you
+nice to meet you
+what is your name
+my name is sam
+thank you
+thank you very much
+thank you for helping me
+you are welcome
+goodbye
+see you later
+see you tomorrow
+please
+excuse me
+i am sorry
+happy birthday
+yes
+no
+maybe
+maybe later
+not now
+yes i want it
+no i do not
+no i do not want to
+yes i do
+yes i like it
+no i do not like it
+i do not know
+i do not understand
+i understand
+say it again please
+please wait
+wait for me
+wait a minute please
+come here please
+come with me
+come and play
+look at me
+look at this
+look at that
+listen to me
+give it to me
+give me the ball
+give me the book please
+let me try
+let me see
+it is my turn
+it is your turn
+my turn
+your turn
+i want a turn
+i have something to say
+i want to tell you something
+can you say that again
+talk to me
+you are my friend
+you are funny
+you are nice
+that is funny
+that is mine
+that is cool
+it is not fair
+i did it
+good job
+all done
+i am done
+i am all done
+we are done
+i am finished
+# play and activities
+i want to play
+i want to play with you
+i want to play a game
+i want to play outside
+i want to play with my friend
+i want to play music
+can i play
+can we play
+can you play with me
+let us play
+let us go
+let us go outside
+i want to watch tv
+i want to watch a movie
+i want to listen to music
+i want to read a book
+read me a book please
+read a story to me
+i want to draw
+i want to paint
+i want to sing
+i want to dance
+i want to run
+i want to swim
+i want to go swimming
+i like to swim
+i like to play
+i like to play football
+i like to read
+i like music
+i like this game
+i like this song
+i want my toy
+i want my ball
+i want the red ball
+i want the computer
+i want my tablet
+where is my toy
+where is my book
+where is my bag
+where is my coat
+where is my phone
+again please
+do it again
+play it again
+more music please
+i want to do it
+i can do it
+i can do it myself
+# school
+i go to school
+i like school
+i do not like school
+i want to go to school
+i have school today
+no school today
+i need a pencil
+i need paper
+i need scissors
+i need my notebook
+can i have a pencil please
+i have a question
+i know the answer
+i do not know the answer
+i need help with my work
+this is hard
+this is easy
+i am finished with my work
+i want to work with my friend
+my teacher is nice
+where is my teacher
+it is time for school
+it is time to work
+it is time for music class
+i like art class
+what are we doing today
+what are we doing next
+what is next
+what day is it
+what time is it
+# places and going
+i want to go home
+i want to go outside
+i want to go to the park
+i want to go to the shop
+i want to go to the beach
+i want to go to my room
+i want to go in the car
+i want to go now
+i want to go for a walk
+can we go home
+can we go outside
+can we go to the park
+can i go outside
+can i go home now
+when can we go
+when are we going home
+where are we going
+where are you going
+where is the bathroom
+where is the bus
+we are going to the shop
+we are going home
+we went to the park
+we went to the beach yesterday
+i went to the doctor
+go away
+go home
+go to bed
+# people
+where is mum
+where is dad
+where is my sister
+where is my brother
+i want mum
+i want dad
+i want my mum
+i want to see my friend
+i want to see grandma
+i want to call mum
+call mum please
+call dad
+this is my mum
+this is my dad
+this is my friend
+this is my dog
+who is that
+who is coming
+mum is at home
+dad is at work
+my friend is coming
+my sister is at school
+i like my teacher
+i like you
+# questions and describing
+what is that
+what is this
+what happened
+what do you want
+what do you want to eat
+what do you want to do
+why
+why not
+how many
+which one
+this one
+that one please
+not that one
+i want this one
+i want that one
+i want the big one
+i want a different one
+it is big
+it is small
+it is broken
+it is wet
+it is dirty
+it is raining
+it is sunny today
+it is not working
+something is wrong
+something is not right
+put it here
+put it on the table
+put it away
+take it off please
+turn it on
+turn it off
+turn it up
+i saw a dog
+i saw a bird
+i have a cat
+i have a new toy
+# fixed needs for safety
+call the doctor please
+call the nurse
+i cannot breathe
+i need help now
+i fell down
+i am in pain
+i am lost
+it is an emergency
