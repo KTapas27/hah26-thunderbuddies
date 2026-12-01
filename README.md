@@ -2,6 +2,8 @@
 
 **Say more with fewer taps.** An AI prediction layer for [Cboard](https://github.com/cboard-org/cboard), the open-source symbol board for people who cannot rely on speech.
 
+Pitch deck: [pitch/SpeakEasy-AI-pitch.pdf](pitch/SpeakEasy-AI-pitch.pdf)
+
 ## 1. Problem and track
 
 **Track: Accessibility & Inclusive Tech**
@@ -39,6 +41,15 @@ Cboard has no next-word prediction. Its one AI feature, "Improve phrase", rewrit
 ```
 
 A suggestion goes through the same handler as a normal tile. If the service is down, the strip disappears and Cboard works as before.
+
+**What is ours and what is Cboard's.** This repository is a fork, so it carries Cboard's full git history. Cboard is the open-source base and we do not claim it as our work. Everything after commit `1dbf60be` is this project:
+
+```bash
+git log --oneline 1dbf60be..HEAD
+```
+
+- New: `ai-service/`, `eval/`, `src/components/SpeakEasy/`, `pitch/`, `NOTICE` and sections 1 to 6 of this README.
+- Changed in Cboard's own source: 21 added lines in four files under `src/components/Board/`.
 
 ## 3. AI component
 
@@ -93,6 +104,7 @@ ai-service/.venv/bin/python eval/run_eval.py
 | `test_sentences.json` (30 sentences)                                                       | Evaluation              | Ours, GPL-3.0                                       |
 | FastAPI, Uvicorn, HTTPX, NumPy, Pillow, PyTorch, sentence-transformers, Matplotlib, pytest | Backend and evaluation  | See [NOTICE](NOTICE)                                |
 | React, Material UI v4, Redux                                                               | Frontend (from Cboard)  | MIT                                                 |
+| Claude Code (Anthropic)                                                                    | Coding assistant        | Commercial tool, not part of the app                |
 | Web Speech API                                                                             | Caregiver voice         | Browser built-in                                    |
 
 This project is licensed under [GPL-3.0](LICENSE.txt), like Cboard.
@@ -107,6 +119,12 @@ This project is licensed under [GPL-3.0](LICENSE.txt), like Cboard.
 | _TODO_ | _TODO_ |
 
 ## 6. Setup
+
+Needs Git, Node and Python 3.10 or newer. Run the frontend and the backend in two terminals. No API key is needed for the prediction strip.
+
+```bash
+git clone https://github.com/KTapas27/cboard.git speakeasy-ai && cd speakeasy-ai
+```
 
 **Frontend** (Node version in `.nvmrc`), on http://localhost:3000:
 
