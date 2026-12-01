@@ -1,0 +1,20 @@
+.SpeakEasyBar {
+  display: flex;
+  align-items: stretch;
+  flex: none;
+  height: 100px;
+  max-height: 15vh;
+  min-height: 64px;
+  padding: 6px;
+  box-sizing: border-box;
+  background: #f1f1f8;
+}
+
+/* Nothing to show (service down): take no space at all. */
+.SpeakEasyBar:empty {
+  display: none;
+}
+
+.is-dark .SpeakEasyBar {
+  background: #555;
+}

@@ -107,7 +107,8 @@ class SymbolMatcher:
         self.exact: dict[str, int] = {}
         for i, s in enumerate(self.symbols):
             key = normalize(s["label"])
-            if key:
+            # A letter of the alphabet is not a picture of the word "I" or "a".
+            if key and not s["symbol_id"].startswith("symbol.alphabet"):
                 self.exact.setdefault(key, i)
         # "to eat", "want, to" and "sleep , to" all answer to the bare verb.
         for i, s in enumerate(self.symbols):
@@ -150,18 +151,19 @@ class SymbolMatcher:
     def _match(self, text: str) -> dict:
         """Always returns {word, symbol_id, image, label, method}; image may be empty."""
         key = normalize(text)
+        label = "I" if key == "i" else text
         idx, method = None, "none"
         if key not in TEXT_ONLY:
             idx, method = self._lexical(key)
             if idx is None:
                 idx, method = self._semantic(key), "embedding"
         if idx is None:
-            return {"word": text, "symbol_id": None, "image": "", "label": text, "method": "none"}
+            return {"word": text, "symbol_id": None, "image": "", "label": label, "method": "none"}
         s = self.symbols[idx]
         # The label is the predicted word, never the symbol's own name: the user
         # must see and speak exactly what was predicted.
         return {"word": text, "symbol_id": s["symbol_id"], "image": s["image"],
-                "label": text, "method": method}
+                "label": label, "method": method}
 
     def _lexical(self, key):
         alias = normalize(ALIASES.get(key, ""))

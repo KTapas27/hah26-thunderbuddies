@@ -23,6 +23,7 @@ import messages from './Board.messages';
 import './Board.css';
 import BoardTour from './BoardTour/BoardTour';
 import ImprovePhraseOutput from './ImprovePhraseOutput';
+import SpeakEasyBar from '../SpeakEasy';
 import { resolveBoardName } from '../../helpers';
 import { ROW_SCAN_PASSES_BEFORE_RETURN } from './Board.constants';
 
@@ -275,6 +276,13 @@ export class Board extends Component {
               <OutputContainer />
             </div>
           </Scannable>
+
+          {!isSelecting && !isSaving && (
+            <SpeakEasyBar
+              boardName={resolveBoardName(board, intl)}
+              onTileClick={this.props.onTileClick}
+            />
+          )}
 
           <Navbar
             className="Board__navbar"

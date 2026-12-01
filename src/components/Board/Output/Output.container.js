@@ -15,6 +15,7 @@ import {
 
 import { changeOutput, clickOutput, changeLiveMode } from '../Board.actions';
 import SymbolOutput from './SymbolOutput';
+import { recordSentence } from '../../SpeakEasy/sentenceHistory';
 
 function translateOutput(output, intl) {
   const translatedOutput = output.map((value) => {
@@ -163,6 +164,7 @@ export class OutputContainer extends Component {
   }
 
   async play(liveText = '') {
+    recordSentence(this.state.translatedOutput);
     if (liveText) {
       await this.speakOutput(liveText);
     } else {
@@ -195,6 +197,7 @@ export class OutputContainer extends Component {
 
   handleClearClick = () => {
     const { cancelSpeech } = this.props;
+    recordSentence(this.state.translatedOutput);
     cancelSpeech();
     this.clearOutput();
   };
