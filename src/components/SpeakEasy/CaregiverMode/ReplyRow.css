@@ -1,0 +1,27 @@
+.ReplyRow {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 84px;
+  max-height: 13vh;
+  min-height: 56px;
+  padding: 4px 6px;
+  background: #e8f5e9;
+}
+
+.ReplyRow .PredictionStrip__slot {
+  height: 100%;
+}
+
+.ReplyRow .ReplyRow__heard {
+  width: 22%;
+  max-height: 100%;
+  padding-right: 8px;
+  overflow: hidden;
+  font-style: italic;
+}
+
+.is-dark .ReplyRow {
+  background: #3f4f40;
+  color: #fff;
+}

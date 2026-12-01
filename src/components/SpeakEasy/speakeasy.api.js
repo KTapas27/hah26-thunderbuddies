@@ -42,3 +42,6 @@ export function photoToBoard(file, title) {
   if (title) form.append('title', title);
   return post('/photo2board', form, 30000);
 }
+
+export const suggestReplies = (caregiverText) =>
+  post('/reply_suggestions', { caregiver_text: caregiverText }, 4000);
